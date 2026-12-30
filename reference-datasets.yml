@@ -4,6 +4,32 @@ plugins:
     - module: intake_xarray
 
 sources:
+  drifter_climo-tx2_3-annual:
+    description: NOAA drifter annual climatology
+    driver: netcdf
+    metadata:
+      grid: tx2_3v3
+      frequency: annual
+    args:
+      urlpath: '/glade/campaign/cgd/oce/datasets/obs/drifter_climatology/drifter_ann_climo_to_tx2_3v3_260422.nc'
+      chunks: {}
+      xarray_kwargs:
+        decode_times: False
+        engine: netcdf4
+
+  drifter_climo-tx2_3-monthly:
+    description: NOAA drifter monthly climatology
+    driver: netcdf
+    metadata:
+      grid: tx2_3v3
+      frequency: monthly
+    args:
+      urlpath: '/glade/campaign/cgd/oce/datasets/obs/drifter_climatology/drifter_mon_climo_to_tx2_3v3_260422.nc'
+      chunks: {}
+      xarray_kwargs:
+        decode_times: False
+        engine: netcdf4
+
   woa-2018-gx1v7-annual-decav:
     description: World Ocean Atlas 2018 decadal average
     driver: netcdf
